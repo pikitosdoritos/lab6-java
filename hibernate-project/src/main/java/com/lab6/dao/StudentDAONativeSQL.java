@@ -25,12 +25,12 @@ public class StudentDAONativeSQL implements StudentDAOInterface {
                 RETURNING id
                 """;
 
-        NativeQuery<?> query = session.createNativeQuery(sql);
+        NativeQuery<Long> query = session.createNativeQuery(sql, Long.class);
 
         query.setParameter("name", student.getName());
         query.setParameter("age", student.getAge());
 
-        Long generatedId = ((Number) query.getSingleResult()).longValue();
+        Long generatedId = query.getSingleResult();
 
         student.setId(generatedId);
 
@@ -91,7 +91,7 @@ public class StudentDAONativeSQL implements StudentDAOInterface {
                 WHERE id = :id
                 """;
 
-        session.createNativeQuery(sql)
+        session.createNativeMutationQuery(sql)
                 .setParameter("name", student.getName())
                 .setParameter("age", student.getAge())
                 .setParameter("id", student.getId())
