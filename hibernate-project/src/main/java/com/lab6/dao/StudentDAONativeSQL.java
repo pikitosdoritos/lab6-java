@@ -75,7 +75,6 @@ public class StudentDAONativeSQL implements StudentDAOInterface {
         return students;
     }
 
-    @SuppressWarnings("deprecation")
     @Override
     public void update(Student student) {
 
@@ -102,7 +101,6 @@ public class StudentDAONativeSQL implements StudentDAOInterface {
         session.close();
     }
 
-    @SuppressWarnings("deprecation")
     @Override
     public void delete(Long id) {
 
@@ -114,7 +112,7 @@ public class StudentDAONativeSQL implements StudentDAOInterface {
 
         String sql = "DELETE FROM students WHERE id = :id";
 
-        session.createNativeQuery(sql)
+        session.createNativeMutationQuery(sql)
                 .setParameter("id", id)
                 .executeUpdate();
 
