@@ -90,5 +90,8 @@ public class Main {
         HibernateUtil
                 .getSessionFactory()
                 .close();
+                
+        System.out.println("LAB 6 FINISHED SUCCESSFULLY");
     }
+
 }
