@@ -75,6 +75,7 @@ public class StudentDAONativeSQL implements StudentDAOInterface {
         return students;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void update(Student student) {
 
@@ -101,6 +102,7 @@ public class StudentDAONativeSQL implements StudentDAOInterface {
         session.close();
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void delete(Long id) {
 
